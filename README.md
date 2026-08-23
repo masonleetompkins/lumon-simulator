@@ -1,5 +1,7 @@
 # LUMON INDUSTRIES // Macrodata Refinement Simulator
 
+> **➡️ GUI drag fork: [lumon-simulator-drag](https://github.com/masonleetompkins/lumon-simulator-drag) — Textual terminal mouse drag (mac/linux/windows, no browser) + web HTML5 drag as in the show**
+
 > **You are Mark S. Your work is mysterious and important.**
 
 A terminal game that recreates Macrodata Refinement from *Severance* — now with Rich CRT scatter, 90-second pressure, and a reintegration twist.
