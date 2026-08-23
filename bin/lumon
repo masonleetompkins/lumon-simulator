@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Lumon launcher - respects Work/bin mise path
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 "$DIR/lumon.py" "$@"
