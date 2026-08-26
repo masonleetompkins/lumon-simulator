@@ -1,10 +1,100 @@
 # LUMON INDUSTRIES // Macrodata Refinement Simulator
 
-> **➡️ GUI drag fork: [lumon-simulator-drag](https://github.com/masonleetompkins/lumon-simulator-drag) — Textual terminal mouse drag (mac/linux/windows, no browser) + web HTML5 drag as in the show**
-
 > **You are Mark S. Your work is mysterious and important.**
 
-A terminal game that recreates Macrodata Refinement from *Severance* — now with Rich CRT scatter, 90-second pressure, and a reintegration twist.
+A terminal game that recreates Macrodata Refinement from *Severance* — Rich CRT scatter, 90-second pressure, no mouse, and a reintegration twist. Find the biggest box (size = number), refine the tempers: **WOE / FROLIC / DREAD / MALICE**.
+
+---
+
+## Install — Newbie Guide
+
+No Lumon indoctrination required. Works on **macOS, Linux, and Windows**.
+
+### Requirements
+
+- **Python 3.10+** (3.12 / 3.14 works great) — check with:
+  ```bash
+  python3 --version
+  # or
+  python --version
+  ```
+  If you don't have it: https://www.python.org/downloads/ — check “Add Python to PATH” on Windows.
+- **pip** (comes with Python) — check with `pip --version` or `pip3 --version`
+- A terminal: **Terminal** / **iTerm2** (macOS), **Terminal** / **GNOME Terminal** (Linux), **Windows Terminal** or **PowerShell** (Windows)
+
+### 1. Get the code
+
+**A) With git (recommended):**
+```bash
+git clone https://github.com/masonleetompkins/lumon-simulator.git
+cd lumon-simulator
+```
+
+**B) Without git:**
+1. Go to https://github.com/masonleetompkins/lumon-simulator
+2. Click **Code → Download ZIP**
+3. Unzip, then open a terminal *inside* that folder (right-click → Open in Terminal on most systems)
+
+### 2. Install the one dependency (Rich)
+
+Rich draws the CRT panels. One command:
+
+```bash
+pip install rich
+# if that says pip not found, try:
+pip3 install rich
+# or explicitly:
+python3 -m pip install rich
+# Windows alternative:
+python -m pip install rich
+```
+
+**Isolated (recommended if you get permission errors):**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # macOS/Linux
+# .venv\Scripts\activate           # Windows PowerShell
+pip install rich
+```
+
+> **Mise users:** if you use `mise` on this machine, Python already has Rich — skip this step.
+
+### 3. Run it
+
+```bash
+python3 lumon.py
+# also works:
+./lumon.py
+# see options:
+python3 lumon.py --help
+```
+
+If you get `permission denied` on `./lumon.py`:
+```bash
+chmod +x lumon.py
+python3 lumon.py
+```
+
+You should see the **LUMON — Macrodata Refinement** header and `Refiner: Mark S.` — use **SPACE** to cycle boxes, **ENTER** to refine. That’s it.
+
+### Troubleshooting
+
+- **`ModuleNotFoundError: No module named 'rich'`**
+  → You installed Rich for a different Python. Try `python3 -m pip install rich` (use the *same* `python3` you run with).
+
+- **`python3: command not found`**
+  → Try `python lumon.py` instead, or install Python and restart your terminal.
+
+- **Colors look broken on Windows**
+  → Use **Windows Terminal** (from Microsoft Store) — it handles ANSI correctly. Old `cmd.exe` works but is dimmer.
+
+- **`pip` permission denied**
+  → Use `pip install --user rich` or the venv method above.
+
+- **Still stuck?**
+  → Open an issue with your OS + `python3 --version` output.
+
+---
 
 ## Play
 
@@ -13,14 +103,12 @@ A terminal game that recreates Macrodata Refinement from *Severance* — now wit
 python3 lumon.py
 # or
 ./lumon.py
-# or (if installed via Work/bin)
+# or (if installed via Work/bin on Omarchy)
 lumon
 
 # help
 python3 lumon.py --help
 ```
-
-Installs Rich for the CRT: `pip install rich` or `mise` python used in this repo has it.
 
 ## Controls — No Mouse
 
@@ -29,7 +117,7 @@ Installs Rich for the CRT: `pip install rich` or `mise` python used in this repo
 - **W / F / D / M** — also work as instant shortcuts (WOE / FROLIC / DREAD / MALICE)
 - **Q** — quit (discouraged by management)
 
-No Enter needed for movement — SPACE cycles, ENTER confirms.
+No mouse needed — SPACE cycles, ENTER confirms.
 
 ## Mechanic — Biggest Box
 

@@ -1047,29 +1047,29 @@ def reintegration_finale():
     clear()
     if RICH_AVAILABLE:
         console.print(Panel(Align.center(Text("REINTEGRATION COMPLETE — BOTH MARKS REMEMBER", style="bold #ef4444")), border_style="#ef4444", box=DOUBLE))
-        # Split-screen two Marks
+        # Split-screen two Marks — clean centered faces + labels (fixed odd skew)
         two_marks = Table.grid(expand=True, padding=1)
         two_marks.add_column(justify="center", ratio=1)
         two_marks.add_column(justify="center", ratio=1)
-        innie = Text(
-            "   .--.\n"
-            "  /    \\\n"
-            " | ^  ^ |  INNIE\n"
-            " |  ◡   |  Mark S.\n"
-            "  \\ -- /   Severed Floor\n"
-            "   '--'    \"Who is Gemma?\"",
-            style="#4ECDC4"
-        )
-        outie = Text(
-            "   .--.\n"
-            "  /    \\\n"
-            " | ●  ● |  OUTIE\n"
-            " |  ◡   |  Mark Scout\n"
-            "  \\ -- /   Outside\n"
-            "   '--'    \"She's alive.\"",
-            style="#ef4444"
-        )
-        two_marks.add_row(Align.center(Panel(innie, border_style="#4ECDC4", box=ROUNDED)), Align.center(Panel(outie, border_style="#ef4444", box=ROUNDED)))
+        # Innie — severed, confused (^ ^), teal
+        innie_face = Text("   .--.\n  /    \\\n | ^  ^ |\n |  ◡   |\n  \\ -- /\n   '--'", style="#4ECDC4", justify="center")
+        innie_info = Text.from_markup("[bold #4ECDC4]INNIE[/]\n[white]Mark S.[/]\n[dim]Severed Floor[/]\n[italic #4ECDC4]\"Who is\nGemma?\"[/]", justify="center")
+        innie_content = Table.grid(padding=0)
+        innie_content.add_column(justify="center")
+        innie_content.add_row(innie_face)
+        innie_content.add_row(Text("", style="dim"))
+        innie_content.add_row(innie_info)
+        innie_panel = Panel(Align.center(innie_content), border_style="#4ECDC4", box=ROUNDED, title="[bold #4ECDC4]◯ INNIE ◯", padding=(1,2))
+        # Outie — whole, aware (● ●), red
+        outie_face = Text("   .--.\n  /    \\\n | ●  ● |\n |  ◡   |\n  \\ -- /\n   '--'", style="#ef4444", justify="center")
+        outie_info = Text.from_markup("[bold #ef4444]OUTIE[/]\n[white]Mark Scout[/]\n[dim]Outside[/]\n[italic #ef4444]\"She's\n alive.\"[/]", justify="center")
+        outie_content = Table.grid(padding=0)
+        outie_content.add_column(justify="center")
+        outie_content.add_row(outie_face)
+        outie_content.add_row(Text("", style="dim"))
+        outie_content.add_row(outie_info)
+        outie_panel = Panel(Align.center(outie_content), border_style="#ef4444", box=ROUNDED, title="[bold #ef4444]● OUTIE ●", padding=(1,2))
+        two_marks.add_row(Align.center(innie_panel), Align.center(outie_panel))
         console.print(Align.center(two_marks))
         console.print()
         console.print(Panel(
